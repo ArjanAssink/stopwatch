@@ -134,7 +134,25 @@
       rows.push(`<li class="${cls}"><span class="n">${i + 1}</span><span class="split">${fmtFull(splits[i])}</span><span class="total">${fmtFull(laps[i])}</span></li>`);
     }
     lapsEl.innerHTML = rows.join("");
+    fitLaps();
+    lapsEl.scrollTop = 0; // newest lap is at the top: keep it in view
   }
+
+  // Size lap rows to the space they have: grow while there is room, shrink as
+  // laps are added, and once rows hit the minimum size let the list scroll.
+  const LAP_MIN_FS = 15, LAP_MAX_FS = 64, ROW_EM = 2.3;
+  function fitLaps() {
+    if (lapsSection.hidden) return;
+    const rows = laps.length + 1;
+    const h = lapsEl.clientHeight, w = lapsEl.clientWidth;
+    if (!h || !w) return;
+    const widthEm = elapsed() >= 3600000 ? 18.5 : 15.5; // widest row content, in em
+    const byHeight = (h - rows) / (rows * ROW_EM);
+    const byWidth = w / widthEm;
+    const fs = Math.max(LAP_MIN_FS, Math.min(LAP_MAX_FS, byHeight, byWidth));
+    lapsEl.style.setProperty("--lap-fs", `${Math.floor(fs * 10) / 10}px`);
+  }
+  new ResizeObserver(fitLaps).observe(lapsEl);
 
   copyBtn.addEventListener("click", async () => {
     const lines = laps.map((t, i) => `Lap ${i + 1}\t${fmtFull(t - (laps[i - 1] || 0))}\t${fmtFull(t)}`);

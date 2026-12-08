@@ -60,8 +60,8 @@ body.running .bg { animation: breathe 6s ease-in-out infinite; }
   min-height: 0;
 }
 /* Portrait: keep the lap list from eating the dial */
-.laps { display: flex; flex-direction: column; min-height: 0; max-height: 26dvh; }
-.lap-list { overflow-y: auto; min-height: 0; }
+.laps { display: flex; flex-direction: column; min-height: 0; height: 28dvh; }
+.lap-list { flex: 1; overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
 
 /* Wide screens: dial fills the left, everything else in a column on the right */
 @media (min-width: 760px) and (min-aspect-ratio: 1/1) {
@@ -71,7 +71,7 @@ body.running .bg { animation: breathe 6s ease-in-out infinite; }
     grid-template-areas: "top top" "dial side";
   }
   .side { justify-content: flex-start; }
-  .laps { flex: 1; max-height: none; }
+  .laps { flex: 1; height: auto; }
 }
 /* Touch devices: no keyboard, so no keyboard hint */
 @media (hover: none) and (pointer: coarse) {
@@ -263,12 +263,16 @@ h2 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: 
 .lap-list { list-style: none; margin: 0; padding: 0; }
 .lap-list li {
   display: grid;
-  grid-template-columns: 64px 1fr 1fr;
-  padding: 12px 4px;
+  grid-template-columns: 2.6em 1fr 1fr;
+  column-gap: 1em;
+  align-items: center;
+  /* Row height is about 2.25em + 1px border: app.js sizes rows from this (ROW_EM) */
+  line-height: 1.2;
+  padding: 0.5em 0.25em;
   border-bottom: 1px solid var(--panel-border);
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-size: 15px;
+  font-size: var(--lap-fs, 15px);
   animation: slidein 0.25s ease-out;
 }
 .lap-list li .n { color: var(--muted); }
