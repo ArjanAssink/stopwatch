@@ -3,7 +3,7 @@
 
   // ---------- DOM ----------
   const $ = (id) => document.getElementById(id);
-  const hmsEl = $("hms"), msEl = $("ms"), lapTimeEl = $("lapTime"), stateEl = $("state");
+  const timeEl = $("time"), hmsEl = $("hms"), msEl = $("ms"), lapTimeEl = $("lapTime"), stateEl = $("state");
   const startBtn = $("startBtn"), lapBtn = $("lapBtn"), resetBtn = $("resetBtn");
   const micBtn = $("micBtn"), micLabel = $("micLabel"), heardEl = $("heard"), noteEl = $("note");
   const lapsEl = $("laps"), lapsSection = $("lapsSection"), copyBtn = $("copyBtn");
@@ -104,6 +104,7 @@
     const t = elapsed();
     const f = fmt(t);
     hmsEl.textContent = f.main;
+    timeEl.classList.toggle("long", t >= 3600000);
     msEl.textContent = f.cs;
     const lapT = t - lastLapTotal();
     lapTimeEl.innerHTML = laps.length ? `Lap ${laps.length + 1} · ${fmtFull(lapT)}` : "&nbsp;";
