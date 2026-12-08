@@ -247,7 +247,8 @@
   document.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
     const k = e.key.toLowerCase();
-    if (k === " " || k === "enter") { e.preventDefault(); toggle(); }
+    if (k === " ") { e.preventDefault(); running ? lap() : start(); }   // Space: lap (starts if stopped)
+    else if (k === "enter" || k === "s") { e.preventDefault(); toggle(); }
     else if (k === "l") lap();
     else if (k === "r") { if (!running) reset(); }
     else if (k === "m") toggleMic();
@@ -348,7 +349,7 @@
   if (!SR) {
     micBtn.disabled = true;
     setMicUI("error", "Voice unsupported");
-    setNote("Voice control needs Chrome, Edge or Safari. Buttons and keyboard (<kbd>Space</kbd>, <kbd>L</kbd>, <kbd>R</kbd>) still work.", true);
+    setNote("Voice control needs Chrome, Edge or Safari. Buttons and keyboard (<kbd>Space</kbd>, <kbd>Enter</kbd>, <kbd>R</kbd>) still work.", true);
   } else {
     micBtn.addEventListener("click", toggleMic);
   }

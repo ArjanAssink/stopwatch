@@ -20,7 +20,7 @@ Commands fire on interim speech results, so the delay between speaking and the s
 
 ## Keyboard
 
-`Space` start/stop · `L` lap · `R` reset · `M` toggle microphone
+`Space` lap (starts the watch if it is stopped) · `Enter` or `S` start/stop · `L` lap · `R` reset · `M` toggle microphone
 
 ## Browser support
 
